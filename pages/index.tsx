@@ -14,7 +14,7 @@ import usePassCount from "../src/hooks/use_pass_count";
 function Index(): JSX.Element {
     const { t } = useTranslation(['common', 'index', 'errors']);
     const passCount = usePassCount();    
-    const displayPassCount = (passCount? `${passCount} receipts have been processed successfully to date!` : '');
+    const displayPassCount = (passCount? `${passCount} receipts have been processed successfully to date.` : '');
 
     const [warningMessages, _setWarningMessages] = useState<Array<string>>([]);
 
@@ -70,12 +70,13 @@ function Index(): JSX.Element {
                     <Card content={
                         <div><p>{t('common:subtitle')}</p><br /><p>{t('common:subtitle2')}</p><br />
                             <b>{displayPassCount}</b><br/><br/>
-                            Sept 27 afternoon updates: 
+                            Sept 29 morning update (part 2): 
                             <br />
                             <br />
                             <ul className="list-decimal list-outside" style={{ marginLeft: '20px' }}>
-                                <li>Simplified instructions</li>
-                                <li>Extra details added to FAQs</li>
+                                <li>New PDF receipt can be processed now.</li>
+                                <li>Our tool will generate wallet pass for what's on Page 1 (which is Dose 2 if you had 2)</li>
+                                <li>Thanks for being patient with us. 🙏</li>
                             </ul><br />
                             <p>{t('common:continueSpirit')}</p>
 

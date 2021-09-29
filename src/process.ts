@@ -134,7 +134,7 @@ async function getPdfDetails(fileBuffer: ArrayBuffer): Promise<Receipt> {
             // Load last PDF page
         const pageNumber = pdfDocument.numPages;
 
-        const pdfPage = await pdfDocument.getPage(pageNumber);
+        const pdfPage = await pdfDocument.getPage(1);
         const content = await pdfPage.getTextContent();
         const numItems = content.items.length;
         let name, vaccinationDate, vaccineName, dateOfBirth, numDoses, organization;
