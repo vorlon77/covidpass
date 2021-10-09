@@ -26,6 +26,7 @@ export class PassData {
     labelColor: string;
     foregroundColor: string;
     backgroundColor: string;
+    expirationDate: string;         // need this too.
     serialNumber: string;
     barcodes: Array<QrCode>;
     barcode: QrCode;
@@ -41,11 +42,11 @@ export class PassData {
     private static async signWithRemote(signData: SignData): Promise<ArrayBuffer> {
         // Load API_BASE_URL form nextjs backend
 
-        // console.log('signWithRemote');
+        console.log('signWithRemote');
 
         const configResponse = await fetch('/api/config')
         const apiBaseUrl = (await configResponse.json()).apiBaseUrl
-        console.log(`${apiBaseUrl}/sign`);
+        // console.log(`${apiBaseUrl}/sign`);
 
         // console.log(JSON.stringify(signData));
 
@@ -135,6 +136,7 @@ export class PassData {
         this.foregroundColor = payload.foregroundColor;
         this.backgroundColor = payload.backgroundColor;
         this.serialNumber = payload.serialNumber; // Generate random UUID v4
+        this.expirationDate = payload.expirationDate;   // AND THIS
         this.barcodes = [qrCode];
         this.barcode = qrCode;
         this.generic = payload.generic;

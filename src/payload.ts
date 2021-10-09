@@ -45,6 +45,7 @@ export class Payload {
     img1x: Buffer;
     img2x: Buffer;
     serialNumber: string;
+    expirationDate: string;         // try this
     generic: PassDictionary;
 
     constructor(body: PayloadBody, numDose: number) {
